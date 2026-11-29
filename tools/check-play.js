@@ -120,7 +120,7 @@ function openPage(store, answers) {
       createDocumentFragment: () => Object.assign(new El("#fragment"), { fragment: true })
     },
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
-    confirm: () => { answers.asked++; return answers.yes; },
+    confirm: (msg) => { answers.asked++; answers.msg = msg; return answers.yes; },
     Date: PageDate,
     window: win
   };
@@ -415,9 +415,13 @@ S.ROUTES.forEach((r, ri) => {
 
     // the next day: declined, nothing moves; agreed, the card goes to the past days under the date and the transcript clears
     const daysBefore = $("days").textContent;
+    // the button and its question carry the route's own words: today's drive starts the same date's stops again, not the next day's
+    const words = r.daily ? S.NEXT_DAY.daily : S.NEXT_DAY;
+    if ($("restart").textContent !== S.fill(words.label, { noun: r.noun })) fail(where + ": the next-day button reads " + $("restart").textContent);
     answers.yes = false; answers.asked = 0;
     click($("restart"));
     if (answers.asked !== 1) fail(where + ": the next day did not ask");
+    if (answers.msg !== S.fill(words.confirm, { noun: r.noun })) fail(where + ": the next day asked " + answers.msg);
     if (withClass($("transcript"), "frame").length !== frames || $("days").textContent !== daysBefore) fail(where + ": declining the next day changed the page");
     answers.yes = true;
     click($("restart"));

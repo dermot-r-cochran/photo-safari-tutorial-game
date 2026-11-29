@@ -112,6 +112,9 @@
   details.caveat { margin: 0.3rem 0 0; color: var(--dim); }
   details.caveat summary { cursor: pointer; color: var(--earth); }
   details.caveat p { margin: 0.4rem 0 0; font-style: italic; }
+  details.words { margin: 0.6rem 0 0; }
+  details.words summary { cursor: pointer; color: var(--earth); }
+  details.words p { margin: 0.4rem 0 0; font-size: 0.95em; }
   #days summary b { color: var(--grass); }
   #days ul { margin: 0.2rem 0 0.4rem; }
   .author-frame { margin: 1rem 0 0.4rem; }
@@ -184,6 +187,24 @@
        the ordinary frames, sound but not a picture, a phone shot or the
        wrong composition; the game does not ask about those, because
        there is no lesson in them.</p>
+    <details class="words" id="words">
+      <summary>Words used here</summary>
+      <p><b>Stop</b> has two meanings on this page. A stop on a drive or
+         a walk is a place where it halts with something to photograph.
+         A stop of light is a doubling or a halving of it: one stop more
+         is twice the light on the sensor, whether it comes from a
+         shutter open twice as long (1/500 s to 1/250 s), an aperture a
+         full step wider (f/8 to f/5.6) or the ISO doubled (400 to 800).
+         Two stops is four times the light, and a sky a stop and a half
+         over took in nearly three times what it needed. Stopping down
+         is closing the aperture, a stop at a time.</p>
+      <p><b>EV</b>, exposure value, is how bright the scene is, as one
+         number counted in stops: about EV 15 for hard midday sun, EV 13
+         for bright, kind light, EV 9 for dusk, and each step down is
+         half the light. The page gives it at ISO 100, so light that
+         falls from EV 13 to EV 11 leaves two stops for the camera to
+         find, from the shutter, the aperture or the ISO.</p>
+    </details>
     <button id="restart" type="button" style="margin-top:0.6rem">
       Next day on this drive</button>
   </div>
@@ -3364,8 +3385,16 @@ const NEXT_DAY = {
   label: "Next day on this {noun}",
   confirm: "Start the next day on this {noun}? Today's card goes to the past days, and the transcript is cleared.",
   past: "Past days",
-  keep: 30   // days kept per route, newest first
+  keep: 30,  // days kept per route, newest first
+  /* A daily route's stops are the date's, so the button there starts
+     the same day's stops again rather than the next day's (Dermot,
+     2026-11-29, on #60's open point). */
+  daily: {
+    label: "Today's {noun} again",
+    confirm: "Start today's {noun} again? Today's card goes to the past days, and the transcript is cleared. The stops are the same until the date moves on."
+  }
 };
+const nextDayWords = (r) => (r.daily && NEXT_DAY.daily ? NEXT_DAY.daily : NEXT_DAY);
 
 /* What the button says when a keeper moves the day on, by the route's
    noun; a stop may say its own (`onward`). Not every outing is a drive:
@@ -3888,7 +3917,7 @@ function routeStops(route, dateStr) {
 
 /* For the tools: everything above, reachable without a page. */
 if (typeof globalThis !== "undefined") {
-  globalThis.SAFARI = { CAMERA, BODIES, KITS, KIT_WORDS, PRESETS, ENCOUNTERS, EXAMINE, RULEBOOKS, LESSONS, ROUTES, RETRY, ABANDON, NEXT_DAY, ONWARD, SCORE, decisionsFor, kitFor, kitLabel, routeKit,
+  globalThis.SAFARI = { CAMERA, BODIES, KITS, KIT_WORDS, PRESETS, ENCOUNTERS, EXAMINE, RULEBOOKS, LESSONS, ROUTES, RETRY, ABANDON, NEXT_DAY, nextDayWords, ONWARD, SCORE, decisionsFor, kitFor, kitLabel, routeKit,
     assemble, expose, develop, eligibility, dailyStops, routeStops, depthOfField,
     lensMaxAperture, fmtShutter, fill };
 }
@@ -4344,7 +4373,7 @@ function boot() {
     const ul = $("stops");
     ul.innerHTML = "";
     $("stops-heading").textContent = "The " + (route().noun || "drive");
-    $("restart").textContent = fill(NEXT_DAY.label, { noun: route().noun || "drive" });
+    $("restart").textContent = fill(nextDayWords(route()).label, { noun: route().noun || "drive" });
     stops.forEach((id, i) => {
       if (i > state.stop) return; // stops ahead stay unspoiled
       const li = document.createElement("li");
@@ -4888,7 +4917,7 @@ function boot() {
   }
 
   $("restart").addEventListener("click", () => {
-    if (!confirm(fill(NEXT_DAY.confirm, { noun: route().noun || "drive" }))) return;
+    if (!confirm(fill(nextDayWords(route()).confirm, { noun: route().noun || "drive" }))) return;
     archiveDay();
     try { localStorage.removeItem(saveKey(route())); } catch (e) {}
     state = { stop: 0, decision: 0, choices: [], history: [], kit: null, inHand: "main" };

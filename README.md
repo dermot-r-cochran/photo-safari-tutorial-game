@@ -121,7 +121,9 @@ Five drives:
   tomorrow is different. A day played here needs no next-day button to
   be kept: once the date has moved on, its card is in the past days
   under the drive's own date, and the pair of cameras it was played on
-  is the pair proposed. *`tools/check.js`, the route checks whose failures
+  is the pair proposed. Its About button reads *Today's drive again*,
+  not *Next day on this drive*, since the stops stay the date's until
+  the date moves on. *`tools/check.js`, the route checks whose failures
   read "today's drive is not deterministic" and "today's drive is not in
   the order of the day"; that tomorrow differs is only a warning there.
   `tools/check-play.js`, on a clock it can move: a day played and the
@@ -129,7 +131,8 @@ Five drives:
   the drive's own date, its pair proposed and its save cleared, once and
   not twice; a day with no shutter pressed leaves no card; and a page
   left open over the change of date goes on saving the day it has on
-  screen.*
+  screen; and on every drive the button and its question carry that
+  drive's words.*
 
 ## What it teaches
 
@@ -161,7 +164,12 @@ into the game as they were learned:
   800, 1600 and 3200, f/16 and the doubling at 1:1, the millimetre at
   f/8, and the mirror's band with live view as the way out. The path
   check holds every number the model gives to a number, and every
-  finding to a lesson in `LESSONS`.*
+  finding to a lesson in `LESSONS`.* The two words the lessons lean on,
+  a stop (of the drive, and of light) and EV, are explained under
+  *Words used here*, folded on the About card. *`tools/check.js`, the
+  check whose failures begin "the About card has no folded Words used
+  here" and "the words fold": the fold is there, says what a stop of
+  light is, and gives EV at the ISO the page states it at.*
 - **The vivid dial.** The house look for scenery, and the wrong setting
   for a white bird in hard light or a subject that is already saturated.
   *`tools/check.js`, the same model check: vivid sinks a white subject
