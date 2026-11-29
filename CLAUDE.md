@@ -623,6 +623,19 @@ same date's six stops again, which is Dermot's to word if he wants it
 otherwise. Nothing in the data section, the model or the words of the
 page moved.
 
+**#60's two open points, ruled 2026-11-29** (Dermot, *All as
+recommended*). On today's drive the About button reads *Today's drive
+again* and asks *Start today's drive again? Today's card goes to the
+past days, and the transcript is cleared. The stops are the same until
+the date moves on.* (`NEXT_DAY.daily`, chosen by `nextDayWords`); the
+four fixed routes keep *Next day on this {noun}*. And the About card
+folds *Words used here*: a stop of the drive against a stop of light
+(twice the light, by shutter, aperture or ISO; stopping down), and EV
+as the scene's brightness in stops at ISO 100, with `describeEV`'s own
+bands. `tools/check.js` holds the daily words (no *next day* in them)
+and the fold's three parts; `tools/check-play.js` holds each route's
+button and question to its own words.
+
 ## Publishing
 
 `.github/workflows/pages.yml` serves `index.html` and `images/` from
