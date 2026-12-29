@@ -23,6 +23,14 @@ is more visual but too simplistic, so this tutorial does not point at it.
 On 2026-09-19 he retired the hosted prototypes altogether: they are not
 named or linked anywhere in this repository.
 
+## Status: open for field lessons only
+
+Frozen on 30 November 2026, except for real defects and new lessons from
+the field, and confirmed on 29 December 2026 (Dermot, verbatim: *"freeze the Range and keep the tutorial open for field lessons"*, the Range being this game's
+sibling). What lands here is a lesson an outing taught that the game does
+not cover yet, as a stop (*Adding a stop*), and bug fixes. No other
+features, no polish, and no next-improvement read, unless Dermot asks.
+
 ## The prime directive
 
 **Everything the player can meet lives in the data structures at the top of
